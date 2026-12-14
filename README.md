@@ -3,7 +3,9 @@
 > [!CAUTION]
 > **分发声明：请勿将本项目及其发布文件发布或转载至酷安，严禁使用任何中国的网盘进行分发。**
 
-Clean-room WDDM Direct3D 12 User-Mode Display Driver bridge (`adreno740_d3d12umd.dll` ARM64X hybrid + `adreno740_d3d12umd_x86.dll` x86 WOW64) targeting `vkd3d-proton` and Mesa 27.0 Turnip Vulkan 1.4 on Qualcomm Adreno 740 (SM8550) for Windows 11 ARM64.
+Clean-room WDDM Direct3D 12 User-Mode Display Driver bridge (`adreno740_d3d12umd.dll` ARM64X hybrid + `adreno740_d3d12umd_x86.dll` x86 WOW64) targeting `vkd3d-proton` and Mesa 27.0 Turnip Vulkan 1.4 on Qualcomm Adreno 732 (SM7675) and Adreno 740 (SM8550) for Windows 11 ARM64.
+
+On Xiaomi Pad 7, use the Adreno 732 KMD and the SM7675 Turnip ICD. Device capabilities come from the live adapter and Vulkan physical device. The common ARM64X and x86 filenames preserve the WDDM registration ABI. The integration repository provides `uke_d3d12_verify.cpp` to exercise a direct queue, GPU-local buffer copies, fence completion and readback on both architectures.
 
 ## Architecture & Current Implementation
 

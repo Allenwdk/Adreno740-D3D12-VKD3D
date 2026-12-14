@@ -165,11 +165,6 @@ struct A740D12Adapter {
     bool                          hasAdapterCallbacks;
     D3D12DDI_HRTTABLE             clTables[4];
     DWORD                         featureLevelOverride;
-    uint32_t                      chipId;
-    uint32_t                      gmemBytes;
-    uint64_t                      maxFreqHz;
-    uint64_t                      vaStart;
-    uint64_t                      vaSize;
 };
 
 struct A740D12Device {
@@ -6077,11 +6072,6 @@ extern "C" __declspec(dllexport) HRESULT APIENTRY OpenAdapter12(D3D12DDIARG_OPEN
         a->hasAdapterCallbacks = true;
     }
     a->featureLevelOverride = A740ReadFlOverrideEnv();
-    a->chipId    = 0x43050A01U;
-    a->gmemBytes = 3U * 1024U * 1024U;
-    a->maxFreqHz = 680000000ULL;
-    a->vaStart   = 0x0000000010000000ULL;
-    a->vaSize    = 0x0000007F00000000ULL;
 
     pOpen->hAdapter.pDrvPrivate                    = a;
     pOpen->pAdapterFuncs->pfnCalcPrivateDeviceSize = D12CalcPrivateDeviceSize;
@@ -6092,8 +6082,8 @@ extern "C" __declspec(dllexport) HRESULT APIENTRY OpenAdapter12(D3D12DDIARG_OPEN
     pOpen->pAdapterFuncs->pfnGetOptionalDDITables  = D12GetOptionalDdiTables;
     pOpen->pAdapterFuncs->pfnFillDDITable          = D12FillDdiTable;
     pOpen->pAdapterFuncs->pfnDestroyDevice         = D12DestroyDevice;
-    D12Log("D12 OpenAdapter12(vkd3d-proton): exe=%s Adreno 740 (0x%08x) DDI 0098/0041 diag1 flOv=0x%lx ready\n",
-           exeName, a->chipId, (unsigned long)a->featureLevelOverride);
+    D12Log("D12 OpenAdapter12(vkd3d-proton): exe=%s DDI 0098/0041 diag1 flOv=0x%lx ready\n",
+           exeName, (unsigned long)a->featureLevelOverride);
     return S_OK;
 }
 
